@@ -1,0 +1,186 @@
+use LDB;
+switched to db LDB
+db.createCollection("books");
+{ ok: 1 }
+db.books.insertMany([{}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a1d034c3db4341218ccd9db')
+  }
+}
+db.books.insertMany([{tittle:"The Alchemist",
+                     author:"JK Rowling",
+                     genre:"suspense",
+                     published_year:2022,
+                     availaible_copies:250}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a1d03ac3db4341218ccd9dc')
+  }
+}
+db.books.insertMany([{tittle:"The Housemaid",
+                     author:"Freidda",
+                     genre:"Killer",
+                     published_year:2020,
+                     availaible_copies:150}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a1d03d33db4341218ccd9dd')
+  }
+}
+db.books.insertMany([{tittle:"Silent Patient",
+                     author:"Maddy",
+                     genre:"Suspense",
+                     published_year:2016,
+                     availaible_copies:50}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a1d03f33db4341218ccd9de')
+  }
+}
+db.books.insertMany([{tittle:"One piece",
+                     author:"ODA",
+                     genre:"Adventures",
+                     published_year:1990,
+                     availaible_copies:500}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a1d040d3db4341218ccd9df')
+  }
+}
+db.books.insertMany([{tittle:"Naruto",
+                     author:"Takamura",
+                     genre:"Figting",
+                     published_year:1990,
+                     availaible_copies:350}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a1d04233db4341218ccd9e0')
+  }
+}
+db.books.find();
+{
+  _id: ObjectId('6a1d034c3db4341218ccd9db')
+}
+{
+  _id: ObjectId('6a1d03ac3db4341218ccd9dc'),
+  tittle: 'The Alchemist',
+  author: 'JK Rowling',
+  genre: 'suspense',
+  published_year: 2022,
+  availaible_copies: 250
+}
+{
+  _id: ObjectId('6a1d03d33db4341218ccd9dd'),
+  tittle: 'The Housemaid',
+  author: 'Freidda',
+  genre: 'Killer',
+  published_year: 2020,
+  availaible_copies: 150
+}
+{
+  _id: ObjectId('6a1d03f33db4341218ccd9de'),
+  tittle: 'Silent Patient',
+  author: 'Maddy',
+  genre: 'Suspense',
+  published_year: 2016,
+  availaible_copies: 50
+}
+{
+  _id: ObjectId('6a1d040d3db4341218ccd9df'),
+  tittle: 'One piece',
+  author: 'ODA',
+  genre: 'Adventures',
+  published_year: 1990,
+  availaible_copies: 500
+}
+{
+  _id: ObjectId('6a1d04233db4341218ccd9e0'),
+  tittle: 'Naruto',
+  author: 'Takamura',
+  genre: 'Figting',
+  published_year: 1990,
+  availaible_copies: 350
+}
+db.books.find({published_year:{$gt:2015}});
+{
+  _id: ObjectId('6a1d03ac3db4341218ccd9dc'),
+  tittle: 'The Alchemist',
+  author: 'JK Rowling',
+  genre: 'suspense',
+  published_year: 2022,
+  availaible_copies: 250
+}
+{
+  _id: ObjectId('6a1d03d33db4341218ccd9dd'),
+  tittle: 'The Housemaid',
+  author: 'Freidda',
+  genre: 'Killer',
+  published_year: 2020,
+  availaible_copies: 150
+}
+{
+  _id: ObjectId('6a1d03f33db4341218ccd9de'),
+  tittle: 'Silent Patient',
+  author: 'Maddy',
+  genre: 'Suspense',
+  published_year: 2016,
+  availaible_copies: 50
+}
+db.books.updateOne({tittle:Silent Patient},
+                   {$inc:availaible_copies:2});
+SyntaxError: Unexpected token, expected "," (1:34)
+
+> 1 | db.books.updateOne({tittle:Silent Patient},
+    |                                   ^
+  2 |                    {$inc:availaible_copies:2});
+db.books.updateOne({tittle:Silent Patient},
+                   {$inc:{availaible_copies:2}});
+SyntaxError: Unexpected token, expected "," (1:34)
+
+> 1 | db.books.updateOne({tittle:Silent Patient},
+    |                                   ^
+  2 |                    {$inc:{availaible_copies:2}});
+db.books.updateOne({tittle:"Silent Patient"},
+                   {$inc:{availaible_copies:2}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.books.updateMany({availaible_copies:{$gt:0},
+                     {$inc:{availaible_copies:-1}});
+SyntaxError: Unexpected token (2:21)
+
+  1 | db.books.updateMany({availaible_copies:{$gt:0},
+> 2 |                      {$inc:{availaible_copies:-1}});
+    |                      ^
+db.books.updateMany(
+  {availaible_copies:{$gt:0}},
+                     {$inc:{availaible_copies:-1}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+db.books.deleteMany({
+  availaible_copie:150
+});
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+LDB
+Selection deleted
+
+
